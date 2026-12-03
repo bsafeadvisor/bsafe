@@ -3,6 +3,7 @@ plausible.init();
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('js',new Date());
 gtag('config','G-XG48GDKY73',{allow_google_signals:false,allow_ad_personalization_signals:false});
+gtag('config','AW-18517635503',{allow_ad_personalization_signals:false});
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
   if(!a)return;
