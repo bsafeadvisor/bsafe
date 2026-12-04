@@ -6,3 +6,5 @@ b.addEventListener('click',function(e){e.stopPropagation();var o=!d.classList.co
 document.addEventListener('click',function(){closeAll()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll()}});
 })();
+/* Preselect the contact form topic when a visitor arrives from the background investigations page */
+if(/[?&]need=background(&|$)/.test(location.search)){var needSel=document.getElementById('need');if(needSel)needSel.value='Background investigation'}
