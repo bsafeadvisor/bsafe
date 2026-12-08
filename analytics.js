@@ -32,6 +32,9 @@ document.addEventListener('click',function(e){
   else if(h.indexOf('mailto:')===0)n='Email';
   else if(/^\/?contact(\.html)?(#|\?|$)/.test(h))n='Message Click';
   if(n){if(window.plausible)window.plausible(n);gtag('event',n.toLowerCase().replace(/ /g,'_'));}
+  /* Google Ads secondary conversions: a tap on a call or text button */
+  var c={Call:'AW-18517635503/xDzeCP3FksgdEK_j8v1E',Text:'AW-18517635503/8gpLCIDGksgdEK_j8v1E'}[n];
+  if(c)gtag('event','conversion',{send_to:c,value:1.0,currency:'USD'});
 });
 /* A completed contact form lands on the thank-you page: record it as a lead */
 if(/^\/thanks(\.html)?$/.test(location.pathname)&&document.referrer.indexOf(location.origin+'/')===0)gtag('event','generate_lead');
