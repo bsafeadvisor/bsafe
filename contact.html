@@ -24,10 +24,10 @@
 <label><span>Name <span class="req">(required)</span></span><input name="name" required autocomplete="name"></label>
 <div class="row"><label><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label><label><span>Email</span><input name="email" type="email" autocomplete="email"></label></div><p class="small" style="margin:-4px 0 14px">Please provide a phone number, an email address, or both.</p>
 <label>Preferred contact method and time <input name="best_contact" maxlength="100" placeholder="For example, text after 5 p.m."></label>
-<label><span>How can I help? <span class="req">(required)</span></span><select name="need" id="need" required><option value="">Choose one</option><option>Security Director on Demand</option><option>Security audit</option><option>Emergency procedures</option><option>Threat or harassment concern</option><option>Private investigation</option><option>Background investigation</option><option>Skip tracing</option><option>Missing person</option><option>Travel security</option><option>Grant support</option><option value="Training">Training (including B Safe at Spring Break and B Safe at College)</option><option>Not sure</option></select></label>
+<label><span>How can I help? <span class="req">(required)</span></span><select name="need" id="need" required><option value="">Choose one</option><option>Security Director on Demand</option><option>Security audit</option><option>Emergency procedures</option><option>Threat or harassment concern</option><option>Private investigation</option><option>Background investigation</option><option>Skip tracing</option><option>Missing person</option><option>Travel security</option><option>Grant support</option><option>B Safe at Spring Break</option><option>B Safe at College</option><option value="Training">Training</option><option>Not sure</option></select></label>
 <label>Brief description <textarea name="message" rows="4" maxlength="1000"></textarea></label>
 <div id="training" class="hidden"><label>Student's grade and course <input name="student_course"></label>
-<label style="display:flex;gap:8px;font-weight:400;margin-top:10px"><input type="checkbox" name="parent_consent" style="width:auto;margin-top:5px"> I am the parent or guardian and I consent to my student's participation.</label></div>
+<label id="consentrow" style="display:flex;gap:8px;font-weight:400;margin-top:10px"><input type="checkbox" name="parent_consent" style="width:auto;margin-top:5px"> I am the parent or guardian and I consent to my student's participation.</label></div>
 <p id="formerr" class="err" role="alert" hidden></p>
 <button class="btn" type="submit">Send a Message</button>
 <p class="small">By sending this form, you agree to the <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms of Use</a>.</p>
@@ -42,8 +42,13 @@
 
 <script>
 var n=document.getElementById('need'),t=document.getElementById('training'),mb=document.querySelector('.menubtn'),nav=document.getElementById('nav');
-n.addEventListener('change',function(){t.classList.toggle('hidden',n.value!=='Training')});
-if(/[?&]need=training/.test(location.search)){n.value='Training';t.classList.remove('hidden')}
+var cr=document.getElementById('consentrow'),courses=['B Safe at Spring Break','B Safe at College'];
+function sync(){var c=courses.indexOf(n.value)>-1;t.classList.toggle('hidden',n.value!=='Training'&&!c);cr.classList.toggle('hidden',c)}
+n.addEventListener('change',sync);
+if(/[?&]need=training/.test(location.search)){n.value='Training'}
+if(/[?&]need=spring-break(&|$)/.test(location.search)){n.value='B Safe at Spring Break'}
+if(/[?&]need=college(&|$)/.test(location.search)){n.value='B Safe at College'}
+sync();
 if(/[?&]need=grant/.test(location.search)){n.value='Grant support'}
 mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
